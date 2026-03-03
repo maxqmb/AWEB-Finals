@@ -1,0 +1,35 @@
+<div class="app">
+
+  <h1 class="title">📚 Books Manager</h1>
+
+  <div class="form-card">
+    <input id="newBook" placeholder="Book title">
+    <input id="newAuthor" placeholder="Author">
+    <input id="newGenre" placeholder="Genre">
+    <input id="newPrice" placeholder="Price">
+    <input id="newDesc" placeholder="Short description">
+    <button class="add-btn" (click)="addBook()">Add Book</button>
+  </div>
+
+  <div class="books-container">
+    @for (book of books; track book.id) {
+      <div class="book-card">
+        <div class="book-info">
+          <h3>{{ book.title }}</h3>
+          <p><strong>Author:</strong> {{ book.author }}</p>
+          <p><strong>Genre:</strong> {{ book.genre }}</p>
+          <p>{{ book.desc }}</p>
+        </div>
+        <div class="book-meta">
+          <span class="price">${{ book.price }}</span>
+          <button class="delete-btn" (click)="deleteBook(book.id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty">No books available</div>
+    }
+  </div>
+
+</div>
+
+<router-outlet />
